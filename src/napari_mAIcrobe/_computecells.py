@@ -178,6 +178,9 @@ def compute_cells(
     label_data = Label_Image.data
     membrane_data = Membrane_Image.data
     dna_data = DNA_Image.data if DNA_Image is not None else None
+    phase_data = (
+        Phase_Contrast_Image.data if Phase_Contrast_Image is not None else None
+    )
 
     if Measure_DNA_Signal and DNA_Image is None:
         raise ValueError(

@@ -5,6 +5,18 @@ All notable changes to mAIcrobe will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - New release
+
+### Added
+- Optional cell width and length measurement in `compute_cells` (`Shape_Analysis`), adapted from [MicroMorph](https://github.com/HoldenLab/micromorph) by Simone Coppola and Seamus Holden (integrated by Angelina Panepucci): cell boundary detection, medial axis computation, smoothing and extension, and width fitting from either the membrane fluorescence image (with PSF correction) or a phase contrast image (`Shape_Fit_Type`)
+- Optional `Phase_Contrast_Image` input in `compute_cells`, used when `Shape_Fit_Type` is `phase`
+- New per-cell statistics `Width`, `Length` and `Shape Analysis Status` (`computed`, `failed`, or `not computed`); `Width` and `Length` are also shown in reports
+- napari notice asking users to cite the MicroMorph preprint (https://www.biorxiv.org/content/10.64898/2025.12.05.692496v2) whenever Shape Analysis runs, plus a matching README section
+
+### Changed
+- When Shape Analysis is enabled, `Area` is reported in physical units (scaled by `Pixel_size`²) and `Perimeter` is measured along the smoothed cell boundary
+- Added `lmfit` and `shapely` as project dependencies
+
 ## [1.3.0] - New release
 
 ### Added

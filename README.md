@@ -71,9 +71,19 @@ pip install -e .
 - **Custom Model Support**: Build your training dataset in napari with out custom [widget](https://github.com/HenriquesLab/mAIcrobe/blob/main/docs/tutorials/generate_trainingdata.md), train using our jupyter notebook and load your own TensorFlow models,
 
 ### 📊 **Comprehensive Morphometry**
-- **Shape Analysis**: Area, perimeter, eccentricity
+- **Shape Analysis**: Area, perimeter, eccentricity, and cell width and length (via MicroMorph, see below)
 - **Intensity Measurements**: Fluorescence statistics
 - **Custom Measurements**: Septum detection, colocalization, and more
+
+## 📏 Cell Width and Length (MicroMorph)
+
+The optional **Shape Analysis** in the *Compute Cells* widget measures cell width and length from fluorescence or phase contrast images. It is an adaptation of the [MicroMorph](https://github.com/HoldenLab/micromorph) algorithm by Simone Coppola and Seamus Holden (Holden Lab, University of Warwick), integrated into mAIcrobe by Angelina Panepucci.
+
+**If you use the width and length measurements in your work, please cite the MicroMorph preprint:**
+
+> [https://www.biorxiv.org/content/10.64898/2025.12.05.692496v2](https://www.biorxiv.org/content/10.64898/2025.12.05.692496v2)
+
+mAIcrobe shows a reminder in napari each time Shape Analysis runs.
 
 ## 🔗 Integration with other tools
 
@@ -170,6 +180,7 @@ mAIcrobe is developed in the [Henriques](https://henriqueslab.org) and [Pinho](h
 - [StarDist](https://github.com/stardist/stardist) - Object detection with star-convex shapes
 - [Cellpose](https://github.com/MouseLand/cellpose) - Generalist cell segmentation
 - [scikit-image](https://scikit-image.org/) - Image processing library
+- [MicroMorph](https://github.com/HoldenLab/micromorph) - Bacterial cell width and length measurement
 
 ---
 

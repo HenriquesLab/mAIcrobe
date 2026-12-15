@@ -20,6 +20,8 @@ def _properties():
         "Area": np.array([4.0]),
         "Perimeter": np.array([8.0]),
         "Eccentricity": np.array([0.5]),
+        "Length": np.array([2.0]),
+        "Width": np.array([1.0]),
         "Baseline": np.array([1.0]),
         "Cell Median": np.array([2.0]),
         "Membrane Median": np.array([3.0]),

@@ -55,11 +55,14 @@ def test_frame_data_returns_2d_or_requested_stack_frame():
     optional = labels + 20
     manager = CellManager(labels, fluor, optional, _params())
 
-    frame_labels, frame_fluor, frame_optional = manager._frame_data(1)
+    frame_labels, frame_fluor, frame_optional, frame_phase = (
+        manager._frame_data(1)
+    )
 
     np.testing.assert_array_equal(frame_labels, np.ones((2, 2)))
     np.testing.assert_array_equal(frame_fluor, np.full((2, 2), 11))
     np.testing.assert_array_equal(frame_optional, np.full((2, 2), 21))
+    assert frame_phase is None
 
 
 def test_rows_to_properties_converts_lists_to_arrays():

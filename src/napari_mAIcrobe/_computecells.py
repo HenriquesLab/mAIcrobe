@@ -8,9 +8,16 @@ if TYPE_CHECKING:
     import napari
 
 from magicgui import magic_factory
+from napari.utils.notifications import show_warning
 from napari_skimage_regionprops import add_table
 
 from .mAIcrobe.cells import CellManager
+
+MICROMORPH_CITATION = (
+    "Cell width and length are computed with an adaptation of MicroMorph "
+    "(Holden Lab). If you use these measurements, please cite: "
+    "https://www.biorxiv.org/content/10.64898/2025.12.05.692496v2"
+)
 
 
 @magic_factory(
@@ -115,6 +122,8 @@ def compute_cells(
     Shape_Analysis : bool, optional
         Enable shape analysis, by default False.
         Returns additional shape metrics (e.g., width, length).
+        Adapted from MicroMorph; please cite
+        https://www.biorxiv.org/content/10.64898/2025.12.05.692496v2
     Find_septum : bool, optional
         Enable septum detection, by default False.
     Find_open_septum : bool, optional
@@ -212,6 +221,9 @@ def compute_cells(
             raise ValueError(
                 "Optional image must have matching shape with label image."
             )
+
+    if Shape_Analysis:
+        show_warning(MICROMORPH_CITATION)
 
     cell_man = CellManager(
         label_img=label_data,
